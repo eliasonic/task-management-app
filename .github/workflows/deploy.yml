@@ -43,7 +43,7 @@ jobs:
           aws elasticbeanstalk create-application-version \
             --application-name TaskMgtApp \
             --version-label $VERSION_LABEL \
-            --source-bundle S3Bucket="your-bucket-name",S3Key="java-app.zip"
+            --source-bundle S3Bucket="task-mgt-bucket-123",S3Key="java-app.zip"
           aws elasticbeanstalk update-environment \
             --environment-name TaskMgtApp-env \
             --version-label $VERSION_LABEL
