@@ -2,11 +2,15 @@ name: Deploy Java App to Elastic Beanstalk
 
 on:
   push:
-    branches: [ main ]
+    branches: [ ebs-oidc ]
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
+    permissions:
+      id-token: write   # Required for OIDC
+      contents: read    # Checkout code
 
     steps:
       - name: Checkout Code
@@ -27,11 +31,10 @@ jobs:
           cp target/*.jar deploy/application.jar
           cd deploy && zip -r java-app.zip *
 
-      - name: Configure AWS credentials
+      - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: arn:aws:iam::711387121692:role/EBS-OIDC-Execution-Role
           aws-region: eu-central-1
 
       - name: Upload to S3
